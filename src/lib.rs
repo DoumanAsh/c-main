@@ -13,8 +13,7 @@
 //!```
 
 #![no_std]
-#![cfg_attr(feature = "cargo-clippy", allow(clippy::style))]
-#![cfg_attr(rustfmt, rustfmt_skip)]
+#![allow(clippy::style)]
 
 mod args;
 pub use args::Args;
@@ -31,7 +30,7 @@ unsafe fn invalid_cli_args_error() -> libc::c_int {
 ///
 ///It is UB to pass non-C string as it requires \0
 pub unsafe fn c_str_to_rust(ptr: *const u8) -> Result<&'static str, core::str::Utf8Error> {
-    let len = libc::strlen(ptr as *const i8);
+    let len = libc::strlen(ptr as *const _);
     let parts = core::slice::from_raw_parts(ptr, len);
     core::str::from_utf8(parts)
 }
@@ -40,7 +39,7 @@ pub unsafe fn c_str_to_rust(ptr: *const u8) -> Result<&'static str, core::str::U
 ///
 ///It is UB to pass non-C string as it requires \0
 pub unsafe fn c_str_to_rust_unchecked(ptr: *const u8) -> &'static str {
-    let len = libc::strlen(ptr as *const i8);
+    let len = libc::strlen(ptr as *const _);
     let parts = core::slice::from_raw_parts(ptr, len);
     core::str::from_utf8_unchecked(parts)
 }

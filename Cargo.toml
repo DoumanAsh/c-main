@@ -1,6 +1,6 @@
 [package]
 name = "c-main"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2018"
 repository = "https://github.com/DoumanAsh/c-main"
 readme = "README.md"
